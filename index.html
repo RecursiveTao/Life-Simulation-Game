@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人生模拟器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 顶部属性栏 -->
+        <header id="status-bar" class="hidden">
+            <div class="stat"><span class="label">年龄</span><span id="stat-age" class="value">0</span></div>
+            <div class="stat"><span class="label">财富</span><span id="stat-money" class="value">0</span></div>
+            <div class="stat"><span class="label">心理</span><span id="stat-mental" class="value">100</span></div>
+            <div class="stat"><span class="label">健康</span><span id="stat-health" class="value">100</span></div>
+        </header>
+
+        <!-- 主屏幕内容区 -->
+        <main id="main-content">
+            <div id="story-text" class="fade-in">
+                <h1>人生模拟器</h1>
+                <p class="subtitle">一段无法重来的荒诞旅程。</p>
+            </div>
+            
+            <!-- 选项区 -->
+            <div id="choices-container">
+                <button class="choice-btn" id="start-btn">掷骰子出生</button>
+            </div>
+        </main>
+
+        <!-- 评价弹窗层 (社会与自我) -->
+        <div id="commentary-overlay" class="hidden">
+            <div class="commentary-box" id="society-comment">
+                <div class="comment-title society-title">社会评论</div>
+                <div class="comment-text" id="society-text"></div>
+            </div>
+            <div class="commentary-box" id="self-comment">
+                <div class="comment-title self-title">内心独白</div>
+                <div class="comment-text" id="self-text"></div>
+            </div>
+            <button class="choice-btn next-btn" id="comment-next-btn">继续人生</button>
+        </div>
+        
+        <!-- 最终黑屏结算层 -->
+        <div id="ending-overlay" class="hidden">
+            <div id="epitaph-text"></div>
+            <div id="final-question" class="hidden">这个人生是你想要的么？</div>
+        </div>
+    </div>
+
+    <!-- 导入数据和逻辑 -->
+    <script src="data.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

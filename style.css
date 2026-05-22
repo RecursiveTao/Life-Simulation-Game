@@ -185,27 +185,112 @@ body {
     z-index: 100;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    padding: 50px;
+    padding: 60px 40px;
     text-align: center;
-    transition: opacity 2s ease;
+    overflow-y: auto;
+    font-family: 'STKaiti', 'KaiTi', '楷体', serif;
 }
 
 #epitaph-text {
-    font-size: 1.2em;
-    line-height: 2;
-    max-width: 600px;
+    font-size: 1.15em;
+    line-height: 1.9;
+    max-width: 650px;
     color: #ccc;
-    margin-bottom: 80px;
+    margin-bottom: 40px;
+}
+
+#epitaph-text h2 {
+    font-size: 2em;
+    color: #fff;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    font-weight: normal;
+    text-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+.epitaph-main {
+    text-align: left;
+    text-indent: 2em;
+    color: #e5e5e5;
+}
+
+.archetype-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px 25px;
+    border-radius: 8px;
+    margin: 25px 0;
+    text-align: left;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.archetype-title {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #ffc83b;
+    display: block;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px rgba(255, 200, 59, 0.3);
+}
+
+.archetype-desc {
+    color: #d1d1d1;
+    font-size: 0.95em;
+    line-height: 1.7;
+}
+
+.finance-critique {
+    color: #b0b0b0;
+    font-style: italic;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    margin-top: 20px;
 }
 
 #final-question {
-    font-size: 2em;
+    font-size: 2.2em;
     font-weight: bold;
     color: #fff;
-    letter-spacing: 2px;
+    letter-spacing: 4px;
+    margin: 40px 0 20px 0;
+    text-shadow: 0 0 15px rgba(255,255,255,0.4);
     animation: pulse 4s infinite;
+}
+
+/* 危机与警报视觉样式 */
+.warning-blink {
+    color: var(--self-color) !important;
+    font-weight: bold;
+    animation: blinker 1s linear infinite !important;
+}
+
+.debt-text {
+    color: #c97d24 !important;
+}
+
+/* 身体健康危机特效：红色闪烁边缘 */
+body.physical-crisis::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 50px rgba(140, 42, 42, 0.75);
+    z-index: 9999;
+    animation: pulsePhysicalBorder 1.5s infinite;
+}
+
+
+
+@keyframes pulsePhysicalBorder {
+    0% { box-shadow: inset 0 0 35px rgba(140, 42, 42, 0.45); }
+    50% { box-shadow: inset 0 0 65px rgba(140, 42, 42, 0.85); }
+    100% { box-shadow: inset 0 0 35px rgba(140, 42, 42, 0.45); }
+}
+
+@keyframes blinker {
+    50% { opacity: 0.3; }
 }
 
 /* 动画工具 */
@@ -227,7 +312,8 @@ body {
 }
 
 @keyframes pulse {
-    0% { opacity: 0.5; }
+    0% { opacity: 0.4; }
     50% { opacity: 1; }
-    100% { opacity: 0.5; }
+    100% { opacity: 0.4; }
 }
+

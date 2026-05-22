@@ -1,4 +1,4 @@
-﻿const GameData = {
+const GameData = {
     // 动态生成荒诞出生背景（内含40个地点 + 40个抚养者 + 20个修饰符，共100个要素，可产生32,000种不重复的爆笑身世）
     generateWildBirth: function() {
         const locations = [
@@ -1082,7 +1082,8 @@
                     id: eventId,
                     category: cat,
                     text: evContent.text,
-                    choices: evContent.choices
+                    choices: evContent.choices,
+                    templateIndex: tempIndex
                 };
                 
                 generatedCount++;
